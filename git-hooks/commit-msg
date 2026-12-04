@@ -1,1 +1,24 @@
-run
+#!/bin/sh
+
+tag='^[[:space:]]*(Co-?authored-?by|Generated-with|Made-with)[[:space:]]*:'
+footer='^[^[:alnum:]#+-]*(Generated|Made) with \[?(Claude|Codex|Crush|Cursor)'
+
+if grep -qiE -e "$tag" -e "$footer" "$1"; then
+	cat >&2 <<'EOF'
+Commit rejected. Replace the attribution tag with Assisted-by.
+
+- Never add Co-authored-by, Generated-with, or Made-with lines. World hates it.
+- Use `Assisted-by: model-name` instead.
+- `model-name` being the lowercase model ID you would pass to a sub-agent tool call, and not the display-friendly text. Omit any `provider/` prefix.
+- PR descriptions get no attribution. It belongs only on commit messages.
+- **Human-written work:** If you merely committed or opened a PR for the human's work, don't add attribution.
+
+Example attribution:
+```
+A fix message (fixes #123, related #456)
+
+Assisted-by: gpt-6.1-sol
+```
+EOF
+	exit 1
+fi

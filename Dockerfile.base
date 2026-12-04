@@ -125,7 +125,7 @@ RUN npx --yes playwright@latest install chrome
 USER root
 
 # Rejects AI co-author tags in commit messages
-COPY --chmod=755 git-hooks/ /etc/git-hooks/
+COPY --chmod=755 git-hooks/commit-msg /etc/git-hooks/commit-msg
 RUN git config --system core.hooksPath /etc/git-hooks
 
 COPY --chmod=755 finalize /finalize
